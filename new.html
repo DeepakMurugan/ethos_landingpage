@@ -13,39 +13,39 @@
 <script>
 tailwind.config={theme:{extend:{
   fontFamily:{sans:['Lato','system-ui','sans-serif'],head:['"Plus Jakarta Sans"','system-ui','sans-serif'],script:['"Cormorant Garamond"','Georgia','serif']},
-  colors:{brand:'#D45A0A',brandd:'#B04A06',deep:'#1A0A12',cream:'#FBF9F8',card:'#F4F0EE',txt:'#3A3538'},
+  colors:{brand:'#F04B23',brandd:'#C93A12',deep:'#08243B',cream:'#F8F7F2',card:'#EEF2F5',txt:'#354553'},
   keyframes:{
     marquee:{'0%':{transform:'translateX(0)'},'100%':{transform:'translateX(-50%)'}},
     floaty:{'0%,100%':{transform:'translateY(0)'},'50%':{transform:'translateY(-10px)'}},
     rise:{'0%':{opacity:0,transform:'translateY(26px)'},'100%':{opacity:1,transform:'none'}},
-    ping2:{'0%':{boxShadow:'0 0 0 0 rgba(212,90,10,.55)'},'100%':{boxShadow:'0 0 0 16px rgba(212,90,10,0)'}},
+    ping2:{'0%':{boxShadow:'0 0 0 0 rgba(240,75,35,.55)'},'100%':{boxShadow:'0 0 0 16px rgba(240,75,35,0)'}},
   },
   animation:{marquee:'marquee 50s linear infinite',floaty:'floaty 6s ease-in-out infinite',rise:'rise .9s cubic-bezier(.2,.7,.2,1) both',ping2:'ping2 2.2s infinite'},
 }}}
 </script>
 <style>
   html{scroll-behavior:smooth;overflow-x:clip}
-  body{background:#FBF9F8;overflow-x:clip}
-  .numeral{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;color:#1A0A12;font-size:3.25rem;line-height:1}
+  body{background:#F8F7F2;overflow-x:clip}
+  .numeral{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;color:#08243B;font-size:3.25rem;line-height:1}
   .wrap{max-width:80rem;margin-inline:auto;padding-inline:1.25rem}
   @media(min-width:640px){.wrap{padding-inline:2rem}}
   .sec{padding-block:3rem;scroll-margin-top:5.5rem}
   @media(min-width:1024px){.sec{padding-block:4.5rem}}
-  .h2{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;color:#1A0A12;line-height:1.1;letter-spacing:-.025em;font-size:clamp(2rem,4.4vw,3.25rem)}
-  .h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;color:#1A0A12;letter-spacing:-.015em}
-  .eyebrow{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;color:#D45A0A;font-size:2rem;line-height:1;margin-bottom:.5rem}
+  .h2{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;color:#08243B;line-height:1.1;letter-spacing:-.025em;font-size:clamp(2rem,4.4vw,3.25rem)}
+  .h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;color:#08243B;letter-spacing:-.015em}
+  .eyebrow{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-style:normal;font-weight:800;color:#F04B23;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;line-height:1.2;margin-bottom:.75rem}
   /* scroll animations */
   [data-anim]{opacity:0;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s);will-change:transform,opacity}
   [data-anim=up]{transform:translateY(34px)}
   [data-anim=left]{transform:translateX(-44px)}
   [data-anim=right]{transform:translateX(44px)}
   [data-anim=zoom]{transform:scale(.92)}
-  [data-anim=wipe]{opacity:1;position:relative;--cover:#FBF9F8}
+  [data-anim=wipe]{opacity:1;position:relative;--cover:#F8F7F2}
   [data-anim=wipe]::after{content:'';position:absolute;inset:0;z-index:2;background:var(--cover);transform-origin:right center;transition:transform 1.1s cubic-bezier(.7,0,.2,1);transition-delay:var(--d,0s);pointer-events:none}
   [data-anim=wipe].in::after{transform:scaleX(0)}
-  #book [data-anim=wipe]{--cover:#F4F0EE}
+  #book [data-anim=wipe]{--cover:#EEF2F5}
   [data-anim].in{opacity:1;transform:none}
-  .tbar::after{content:'';display:block;height:4px;width:0;background:#D45A0A;border-radius:2px;margin-top:1.1rem;transition:width .9s .35s cubic-bezier(.2,.7,.2,1)}
+  .tbar::after{content:'';display:block;height:4px;width:0;background:#F04B23;border-radius:2px;margin-top:1.1rem;transition:width .9s .35s cubic-bezier(.2,.7,.2,1)}
   .tbar.in::after{width:72px}
   .tbar-c::after{margin-inline:auto}
   .lift{transition:transform .35s ease,box-shadow .35s ease}
@@ -54,16 +54,18 @@ tailwind.config={theme:{extend:{
   .lift[data-anim].in{transition:transform .35s ease,box-shadow .35s ease;transition-delay:0s}
   .zoomimg{overflow:hidden}.zoomimg img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.zoomimg:hover img{transform:scale(1.05)}
   .navlink{position:relative}
-  .navlink::after{content:'';position:absolute;left:0;bottom:-6px;height:2px;width:0;background:#D45A0A;transition:width .3s}
+  .navlink::after{content:'';position:absolute;left:0;bottom:-6px;height:2px;width:0;background:#F04B23;transition:width .3s}
   .navlink:hover::after,.navlink.active::after{width:100%}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:#D45A0A;color:#FFFFFF;font-weight:800;border-radius:9999px;padding:.9rem 1.8rem;transition:background .25s,transform .25s,box-shadow .25s}
-  .btn:hover{background:#B04A06;transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(176,74,6,.7)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:#F04B23;color:#FFFFFF;font-weight:800;border-radius:9999px;padding:.9rem 1.8rem;transition:background .25s,transform .25s,box-shadow .25s}
+  .btn:hover{background:#C93A12;transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(201,58,18,.7)}
   .faq-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}.faq-body>div{overflow:hidden}
   .faq.open .faq-body{grid-template-rows:1fr}.faq.open .plus{transform:rotate(45deg)}
   .marquee:hover .animate-marquee{animation-play-state:paused}
   .no-sb{scrollbar-width:none}.no-sb::-webkit-scrollbar{display:none}
   #hdr.scrolled{box-shadow:0 6px 24px -12px rgba(0,0,0,.25)}
-  :focus-visible{outline:3px solid #1A0A12;outline-offset:2px}
+  :focus-visible{outline:3px solid #08243B;outline-offset:2px}
+  #top{background:#08243B}
+  #top>.wrap{position:relative;z-index:1}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-anim]{opacity:1!important;transform:none!important}[data-anim=wipe]::after{display:none}.mq{overflow-x:auto!important}.tbar::after{width:72px}}
 </style>
 </head>
@@ -111,13 +113,13 @@ tailwind.config={theme:{extend:{
 </div>
 
 <!-- ============ HERO ============ -->
-<section id="top" class="relative isolate overflow-hidden text-white" style="--hero-img:url(https://www.ethoseducation.world/wp-content/uploads/2025/09/Ethos-Collage-1.webp)">
-  <div class="absolute inset-0 -z-10 bg-cover bg-center" style="background-image:linear-gradient(rgba(20,8,16,.80),rgba(20,8,16,.90)),var(--hero-img)"></div>
-  <div class="wrap py-14 sm:py-20 lg:py-24 text-center">
+<section id="top" class="relative isolate flex min-h-[30rem] items-center overflow-hidden text-white sm:min-h-[34rem] lg:min-h-[32rem]" style="--hero-img:url(https://www.ethoseducation.world/wp-content/uploads/2025/09/Ethos-Collage-1.webp)">
+  <div class="absolute inset-0 -z-10 bg-cover bg-center" style="background-image:linear-gradient(180deg,rgba(8,20,34,.64),rgba(8,30,50,.76)),var(--hero-img)"></div>
+  <div class="wrap w-full py-14 text-center sm:py-20">
     <p class="animate-rise eyebrow !text-brand">Ivy League mentors for students from India</p>
-    <h1 class="animate-rise mx-auto max-w-4xl font-head font-extrabold tracking-[-0.03em] leading-[1.06] text-[2.4rem] sm:text-6xl lg:text-7xl" style="animation-delay:.1s">Get Accepted to the Ivy League With Ethos Experts</h1>
-    <p class="animate-rise mx-auto mt-6 max-w-2xl text-base sm:text-lg text-white/85 leading-relaxed" style="animation-delay:.25s">1-on-1 mentorship, proven strategies and personalised support. Ethos is the trusted choice for 1000+ families seeking expert guidance through competitive global admissions.</p>
-    <div class="animate-rise mt-9 flex flex-wrap justify-center gap-3" style="animation-delay:.4s">
+    <h1 class="animate-rise mx-auto max-w-5xl font-head text-4xl font-extrabold leading-[1.08] tracking-[-0.04em] text-white sm:text-6xl lg:text-7xl" style="animation-delay:.1s">Get Accepted to the Ivy League With Ethos Experts</h1>
+    <p class="animate-rise mx-auto mt-5 max-w-4xl text-base leading-relaxed text-white/90 sm:mt-6 sm:text-lg lg:text-xl" style="animation-delay:.25s">1-on-1 mentorship, proven strategies and personalised support. Ethos is the trusted choice for 1000+ families seeking expert guidance through competitive global admissions.</p>
+    <div class="animate-rise mt-7 flex flex-wrap justify-center gap-3 sm:mt-9" style="animation-delay:.4s">
       <a href="#book" class="btn animate-ping2">Book a free consultation</a>
       <a href="#programs" class="inline-flex items-center border-2 border-white/70 text-white font-bold rounded-full px-7 py-3 hover:bg-white hover:text-deep transition">View programs</a>
     </div>
@@ -129,7 +131,7 @@ tailwind.config={theme:{extend:{
 
 
 <!-- ============ EXPERIENCE STATS ============ -->
-<section class="text-deep py-3 sm:py-4 overflow-hidden stats-marquee marquee" aria-label="Ethos Education statistics">
+<section class="text-deep py-3 sm:py-4 overflow-hidden bg-white border-y border-deep/10 stats-marquee marquee" aria-label="Ethos Education statistics">
   <div class="flex w-max animate-marquee" style="animation-duration:35s">
     <div class="flex shrink-0 items-stretch" id="logos">
       <div class="stat-item flex items-center justify-center gap-3 px-4 sm:px-6">
@@ -183,7 +185,7 @@ tailwind.config={theme:{extend:{
 
     <div class="mt-10 grid lg:grid-cols-12 gap-4 lg:gap-5" data-stagger>
       <div class="lg:col-span-4 relative rounded-xl overflow-hidden bg-card min-h-[30rem]" data-anim="zoom">
-        <div class="absolute inset-0 bg-gradient-to-b from-card via-card to-[#e4d8d2]"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-card via-card to-[#d9e3ea]"></div>
         <div class="relative p-6"><p class="font-script italic text-4xl text-deep leading-none">Lakshya Madaan</p><p class="text-sm mt-1 font-semibold">Bachelors in Business</p><p class="text-sm font-semibold">Arizona State University, United States</p></div>
         <img referrerpolicy="no-referrer" loading="lazy" src="https://www.ethoseducation.world/wp-content/uploads/2025/09/Lakshay-Madaan2.png" alt="Lakshya Madaan, Arizona State University admit" class="absolute bottom-0 left-1/2 -translate-x-1/2 h-[74%] w-auto object-contain">
         <div class="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/85 via-black/45 to-transparent"></div>
@@ -294,7 +296,7 @@ tailwind.config={theme:{extend:{
 </section>
 
 <!-- ============ SUCCESS CAROUSEL ============ -->
-<section id="success" class="sec !pt-0">
+<section id="success" class="sec !pt-0 bg-card/60">
   <div class="wrap">
     <h2 class="h2 tbar" data-anim="up">Ethos students' success</h2>
     <p class="mt-5 max-w-xl" data-anim="up" style="--d:.1s">Meet the students and families who've lived the Ethos experience.</p>
@@ -335,7 +337,7 @@ tailwind.config={theme:{extend:{
 </section>
 
 <!-- ============ BOTTOM FORM ============ -->
-<section id="book" class="bg-card sec">
+<section id="book" class="bg-card sec border-t border-deep/5">
   <div class="wrap grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
     <div>
       <h2 class="h2 tbar" data-anim="up">Don't wait until Grade 12 to start your university journey!</h2>
@@ -394,7 +396,7 @@ tailwind.config={theme:{extend:{
 </section>
 
 <!-- ============ FINAL CTA + FOOTER ============ -->
-<section class="relative overflow-hidden bg-deep text-white text-center py-12 lg:py-16 px-5">
+<section class="relative overflow-hidden bg-deep text-white text-center py-12 lg:py-16 px-5 border-t border-brand/30">
   <img referrerpolicy="no-referrer" loading="lazy" src="https://www.ethoseducation.world/wp-content/uploads/2025/09/Collage2.webp" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover opacity-25">
   <div class="absolute inset-0 bg-gradient-to-b from-deep/90 to-deep/95"></div>
   <div class="relative">
