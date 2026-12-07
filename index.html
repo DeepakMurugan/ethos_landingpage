@@ -28,9 +28,9 @@ tailwind.config={theme:{extend:{
   body{background:#FAF8F5;overflow-x:clip}
   .wrap{max-width:80rem;margin-inline:auto;padding-inline:1.25rem}
   @media(min-width:640px){.wrap{padding-inline:2rem}}
-  .sec{padding-block:4.5rem;scroll-margin-top:5.5rem}
-  @media(max-width:639px){.sec{padding-block:3rem}}
-  @media(min-width:1024px){.sec{padding-block:7rem}}
+  .sec{padding-block:3.5rem;scroll-margin-top:5.5rem}
+  @media(max-width:639px){.sec{padding-block:2.5rem}}
+  @media(min-width:1024px){.sec{padding-block:5rem}}
   .h2{font-family:Fraunces,Georgia,serif;font-weight:600;color:#4A2D04;line-height:1.08;letter-spacing:-.02em;font-size:clamp(2rem,4.6vw,3.4rem)}
   .h3{font-family:Fraunces,Georgia,serif;font-weight:600;color:#4A2D04;letter-spacing:-.01em}
   .eyebrow{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;color:#DD8E18;font-size:1.75rem;line-height:1;margin-bottom:.5rem}
@@ -62,6 +62,14 @@ tailwind.config={theme:{extend:{
   .faq.open .faq-body{grid-template-rows:1fr}.faq.open .plus{transform:rotate(45deg)}
   .marquee:hover .animate-marquee{animation-play-state:paused}
   .no-sb{scrollbar-width:none}.no-sb::-webkit-scrollbar{display:none}
+  .stats-marquee{mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+  .stat-item{min-width:12rem}
+  .grades-sec{padding-block:2.5rem}
+  .admits-section .mq-track>div{width:10rem;height:6rem;padding:.15rem}
+  .admits-section .mq-track img{max-height:4.5rem}
+  @media(min-width:640px){.admits-section .mq-track>div{width:11rem;height:6rem;padding:.25rem}.admits-section .mq-track img{max-height:4.5rem}}
+  @media(min-width:1024px){.admits-section .mq-track>div{width:13rem;height:7rem}.admits-section .mq-track img{max-height:5.5rem}}
+  @media(min-width:640px){.stat-item{min-width:15rem}}
   #hdr.scrolled{box-shadow:0 6px 24px -12px rgba(0,0,0,.25)}
   @media(max-width:639px){#heroVisual{display:none}}
   :focus-visible{outline:3px solid #4A2D04;outline-offset:2px}
@@ -142,17 +150,32 @@ tailwind.config={theme:{extend:{
   </div>
 </section>
 
-<!-- ============ TICKER ============ -->
-<section class="bg-deep text-white py-4 overflow-hidden marquee" aria-label="Universities our students were admitted to">
-  <div class="flex w-max animate-marquee">
-    <div class="flex shrink-0 items-center gap-3 pr-3" id="logos">
-      <span class="px-5 py-2 rounded-full bg-white/10 text-sm font-bold whitespace-nowrap">Admits to Harvard</span><span class="px-5 py-2 rounded-full bg-white/10 text-sm font-bold whitespace-nowrap">Admits to Stanford</span><span class="px-5 py-2 rounded-full bg-white/10 text-sm font-bold whitespace-nowrap">Admits to MIT</span><span class="px-5 py-2 rounded-full bg-white/10 text-sm font-bold whitespace-nowrap">Admits to Columbia</span><span class="px-5 py-2 rounded-full bg-white/10 text-sm font-bold whitespace-nowrap">Admits to Cornell</span><span class="px-5 py-2 rounded-full bg-white/10 text-sm font-bold whitespace-nowrap">Admits to UPenn</span><span class="px-5 py-2 rounded-full bg-white/10 text-sm font-bold whitespace-nowrap">Admits to UC Berkeley</span><span class="px-5 py-2 rounded-full bg-white/10 text-sm font-bold whitespace-nowrap">Admits to Caltech</span><span class="px-5 py-2 rounded-full bg-white/10 text-sm font-bold whitespace-nowrap">Admits to NYU</span><span class="px-5 py-2 rounded-full bg-white/10 text-sm font-bold whitespace-nowrap">Admits to Imperial</span><span class="px-5 py-2 rounded-full bg-white/10 text-sm font-bold whitespace-nowrap">Admits to King's College London</span><span class="px-5 py-2 rounded-full bg-white/10 text-sm font-bold whitespace-nowrap">Admits to UBC</span><span class="px-5 py-2 rounded-full bg-white/10 text-sm font-bold whitespace-nowrap">Admits to Toronto</span><span class="px-5 py-2 rounded-full bg-white/10 text-sm font-bold whitespace-nowrap">Admits to NUS</span><span class="px-5 py-2 rounded-full bg-white/10 text-sm font-bold whitespace-nowrap">Admits to Trinity College Dublin</span>
+<!-- ============ EXPERIENCE STATS ============ -->
+<section class="text-deep py-4 sm:py-5 overflow-hidden stats-marquee marquee" aria-label="Ethos Education statistics">
+  <div class="flex w-max animate-marquee" style="animation-duration:35s">
+    <div class="flex shrink-0 items-stretch" id="logos">
+      <div class="stat-item flex items-center justify-center gap-3 px-4 sm:px-6">
+        <p class="font-head font-semibold text-4xl sm:text-5xl text-brand leading-none whitespace-nowrap">50<span class="text-2xl align-top">+</span></p>
+        <p class="max-w-24 text-xs sm:text-sm font-bold leading-tight whitespace-normal">yrs<br>Of Experience</p>
+      </div>
+      <div class="stat-item flex items-center justify-center gap-3 px-4 sm:px-6">
+        <p class="font-head font-semibold text-4xl sm:text-5xl text-brand leading-none whitespace-nowrap">3000<span class="text-2xl align-top">+</span></p>
+        <p class="max-w-24 text-xs sm:text-sm font-bold leading-tight whitespace-normal">Students<br>Serviced</p>
+      </div>
+      <div class="stat-item flex items-center justify-center gap-3 px-4 sm:px-6">
+        <p class="font-head font-semibold text-4xl sm:text-5xl text-brand leading-none whitespace-nowrap">300<span class="text-2xl align-top">+</span></p>
+        <p class="max-w-24 text-xs sm:text-sm font-bold leading-tight whitespace-normal">Universities<br>Represented</p>
+      </div>
+      <div class="stat-item flex items-center justify-center gap-3 px-4 sm:px-6">
+        <p class="font-head font-semibold text-4xl sm:text-5xl text-brand leading-none whitespace-nowrap">99<span class="text-2xl align-top">%</span></p>
+        <p class="max-w-24 text-xs sm:text-sm font-bold leading-tight whitespace-normal">Visa<br>Success Rate</p>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ============ MORE THAN PERFECT GRADES ============ -->
-<section class="sec">
+<section class="sec grades-sec">
   <div class="wrap grid lg:grid-cols-2 gap-8 lg:gap-20 items-center">
     <div>
       <h2 class="h2 tbar" data-anim="up">The Ivy League needs more than perfect grades</h2>
@@ -304,29 +327,20 @@ tailwind.config={theme:{extend:{
 </section>
 
 <!-- ============ PAST ADMITS LOGOS ============ -->
-<section class="sec !pt-0 overflow-hidden">
+<section class="sec !pt-0 overflow-hidden admits-section">
   <div class="wrap"><h2 class="h2 tbar tbar-c text-center" data-anim="up">Past admits</h2></div>
-  <div class="mt-12 space-y-4 sm:space-y-5 mq-wrap" style="-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)">
+  <div class="mt-6 sm:mt-8 space-y-4 sm:space-y-5 mq-wrap" style="-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)">
     <div class="mq overflow-hidden marquee"><div class="flex w-max animate-marquee" style="animation-duration:55s"><div class="mq-track flex shrink-0 gap-4 sm:gap-5 pr-4 sm:pr-5"><div class="shrink-0 w-44 h-28 sm:w-56 sm:h-36 lg:w-64 lg:h-40 bg-white rounded-2xl border border-black/5 shadow-sm grid place-items-center p-5 sm:p-7"><img referrerpolicy="no-referrer" loading="lazy" src="https://www.ethoseducation.world/wp-content/uploads/2025/09/US-Harvard.png" alt="Harvard" class="max-h-16 sm:max-h-24 lg:max-h-28 max-w-full w-auto object-contain"></div><div class="shrink-0 w-44 h-28 sm:w-56 sm:h-36 lg:w-64 lg:h-40 bg-white rounded-2xl border border-black/5 shadow-sm grid place-items-center p-5 sm:p-7"><img referrerpolicy="no-referrer" loading="lazy" src="https://www.ethoseducation.world/wp-content/uploads/2025/09/USA-Stanford.png" alt="Stanford" class="max-h-16 sm:max-h-24 lg:max-h-28 max-w-full w-auto object-contain"></div><div class="shrink-0 w-44 h-28 sm:w-56 sm:h-36 lg:w-64 lg:h-40 bg-white rounded-2xl border border-black/5 shadow-sm grid place-items-center p-5 sm:p-7"><img referrerpolicy="no-referrer" loading="lazy" src="https://www.ethoseducation.world/wp-content/uploads/2025/09/USA-MIT.png" alt="MIT" class="max-h-16 sm:max-h-24 lg:max-h-28 max-w-full w-auto object-contain"></div><div class="shrink-0 w-44 h-28 sm:w-56 sm:h-36 lg:w-64 lg:h-40 bg-white rounded-2xl border border-black/5 shadow-sm grid place-items-center p-5 sm:p-7"><img referrerpolicy="no-referrer" loading="lazy" src="https://www.ethoseducation.world/wp-content/uploads/2025/07/columbia.png" alt="Columbia" class="max-h-16 sm:max-h-24 lg:max-h-28 max-w-full w-auto object-contain"></div><div class="shrink-0 w-44 h-28 sm:w-56 sm:h-36 lg:w-64 lg:h-40 bg-white rounded-2xl border border-black/5 shadow-sm grid place-items-center p-5 sm:p-7"><img referrerpolicy="no-referrer" loading="lazy" src="https://www.ethoseducation.world/wp-content/uploads/2025/09/USA-Cornell.png" alt="Cornell" class="max-h-16 sm:max-h-24 lg:max-h-28 max-w-full w-auto object-contain"></div><div class="shrink-0 w-44 h-28 sm:w-56 sm:h-36 lg:w-64 lg:h-40 bg-white rounded-2xl border border-black/5 shadow-sm grid place-items-center p-5 sm:p-7"><img referrerpolicy="no-referrer" loading="lazy" src="https://www.ethoseducation.world/wp-content/uploads/2025/09/USA-U.Penn_.png" alt="UPenn" class="max-h-16 sm:max-h-24 lg:max-h-28 max-w-full w-auto object-contain"></div><div class="shrink-0 w-44 h-28 sm:w-56 sm:h-36 lg:w-64 lg:h-40 bg-white rounded-2xl border border-black/5 shadow-sm grid place-items-center p-5 sm:p-7"><img referrerpolicy="no-referrer" loading="lazy" src="https://www.ethoseducation.world/wp-content/uploads/2025/09/USA-UC-Berkeley.png" alt="UC Berkeley" class="max-h-16 sm:max-h-24 lg:max-h-28 max-w-full w-auto object-contain"></div><div class="shrink-0 w-44 h-28 sm:w-56 sm:h-36 lg:w-64 lg:h-40 bg-white rounded-2xl border border-black/5 shadow-sm grid place-items-center p-5 sm:p-7"><img referrerpolicy="no-referrer" loading="lazy" src="https://www.ethoseducation.world/wp-content/uploads/2025/09/US-Cal-tech.png" alt="Caltech" class="max-h-16 sm:max-h-24 lg:max-h-28 max-w-full w-auto object-contain"></div><div class="shrink-0 w-44 h-28 sm:w-56 sm:h-36 lg:w-64 lg:h-40 bg-white rounded-2xl border border-black/5 shadow-sm grid place-items-center p-5 sm:p-7"><img referrerpolicy="no-referrer" loading="lazy" src="https://www.ethoseducation.world/wp-content/uploads/2025/09/US-New-York-University.png" alt="NYU" class="max-h-16 sm:max-h-24 lg:max-h-28 max-w-full w-auto object-contain"></div></div></div></div>
     <div class="mq overflow-hidden marquee"><div class="flex w-max animate-marquee" style="animation-duration:60s;animation-direction:reverse"><div class="mq-track flex shrink-0 gap-4 sm:gap-5 pr-4 sm:pr-5"><div class="shrink-0 w-44 h-28 sm:w-56 sm:h-36 lg:w-64 lg:h-40 bg-white rounded-2xl border border-black/5 shadow-sm grid place-items-center p-5 sm:p-7"><img referrerpolicy="no-referrer" loading="lazy" src="https://www.ethoseducation.world/wp-content/uploads/2025/09/UK-Imperial.png" alt="Imperial College London" class="max-h-16 sm:max-h-24 lg:max-h-28 max-w-full w-auto object-contain"></div><div class="shrink-0 w-44 h-28 sm:w-56 sm:h-36 lg:w-64 lg:h-40 bg-white rounded-2xl border border-black/5 shadow-sm grid place-items-center p-5 sm:p-7"><img referrerpolicy="no-referrer" loading="lazy" src="https://www.ethoseducation.world/wp-content/uploads/2025/09/UK-Kings.png" alt="King's College London" class="max-h-16 sm:max-h-24 lg:max-h-28 max-w-full w-auto object-contain"></div><div class="shrink-0 w-44 h-28 sm:w-56 sm:h-36 lg:w-64 lg:h-40 bg-white rounded-2xl border border-black/5 shadow-sm grid place-items-center p-5 sm:p-7"><img referrerpolicy="no-referrer" loading="lazy" src="https://www.ethoseducation.world/wp-content/uploads/2025/09/Canadian-UBC.png" alt="UBC" class="max-h-16 sm:max-h-24 lg:max-h-28 max-w-full w-auto object-contain"></div><div class="shrink-0 w-44 h-28 sm:w-56 sm:h-36 lg:w-64 lg:h-40 bg-white rounded-2xl border border-black/5 shadow-sm grid place-items-center p-5 sm:p-7"><img referrerpolicy="no-referrer" loading="lazy" src="https://www.ethoseducation.world/wp-content/uploads/2025/09/Canadian-Uni-of-Toronto.png" alt="University of Toronto" class="max-h-16 sm:max-h-24 lg:max-h-28 max-w-full w-auto object-contain"></div><div class="shrink-0 w-44 h-28 sm:w-56 sm:h-36 lg:w-64 lg:h-40 bg-white rounded-2xl border border-black/5 shadow-sm grid place-items-center p-5 sm:p-7"><img referrerpolicy="no-referrer" loading="lazy" src="https://www.ethoseducation.world/wp-content/uploads/2025/09/Canadian-Waterloo.png" alt="University of Waterloo" class="max-h-16 sm:max-h-24 lg:max-h-28 max-w-full w-auto object-contain"></div><div class="shrink-0 w-44 h-28 sm:w-56 sm:h-36 lg:w-64 lg:h-40 bg-white rounded-2xl border border-black/5 shadow-sm grid place-items-center p-5 sm:p-7"><img referrerpolicy="no-referrer" loading="lazy" src="https://www.ethoseducation.world/wp-content/uploads/2025/09/Australia-Sydney.png" alt="University of Sydney" class="max-h-16 sm:max-h-24 lg:max-h-28 max-w-full w-auto object-contain"></div><div class="shrink-0 w-44 h-28 sm:w-56 sm:h-36 lg:w-64 lg:h-40 bg-white rounded-2xl border border-black/5 shadow-sm grid place-items-center p-5 sm:p-7"><img referrerpolicy="no-referrer" loading="lazy" src="https://www.ethoseducation.world/wp-content/uploads/2025/09/Singapore-NTU.png" alt="NTU Singapore" class="max-h-16 sm:max-h-24 lg:max-h-28 max-w-full w-auto object-contain"></div><div class="shrink-0 w-44 h-28 sm:w-56 sm:h-36 lg:w-64 lg:h-40 bg-white rounded-2xl border border-black/5 shadow-sm grid place-items-center p-5 sm:p-7"><img referrerpolicy="no-referrer" loading="lazy" src="https://www.ethoseducation.world/wp-content/uploads/2025/09/Singapore-NUS.png" alt="NUS" class="max-h-16 sm:max-h-24 lg:max-h-28 max-w-full w-auto object-contain"></div><div class="shrink-0 w-44 h-28 sm:w-56 sm:h-36 lg:w-64 lg:h-40 bg-white rounded-2xl border border-black/5 shadow-sm grid place-items-center p-5 sm:p-7"><img referrerpolicy="no-referrer" loading="lazy" src="https://www.ethoseducation.world/wp-content/uploads/2025/09/Ireland-Trinity-college-dublin.png" alt="Trinity College Dublin" class="max-h-16 sm:max-h-24 lg:max-h-28 max-w-full w-auto object-contain"></div></div></div></div>
   </div>
 </section>
 
-<!-- ============ FAQ ============ -->
-<section id="faq" class="sec !pt-0">
-  <div class="wrap grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-    <div class="lg:col-span-5 lg:sticky lg:top-28">
-      <h2 class="h2 tbar" data-anim="up">Frequently asked questions</h2>
-      <p class="mt-5" data-anim="up" style="--d:.1s">Still unsure? Our advisors will answer everything in your free consultation.</p>
-    </div>
-    <div class="lg:col-span-7 space-y-3" data-stagger><div class="faq bg-white border border-black/5 rounded-2xl" data-anim="up"><button class="w-full flex justify-between items-center gap-4 text-left p-5 sm:p-6 font-bold text-deep" aria-expanded="false">Which tests do you support?<span class="plus text-2xl text-brand transition-transform shrink-0">+</span></button><div class="faq-body"><div><p class="px-5 sm:px-6 pb-6">SAT, ACT, GRE, GMAT, IELTS, TOEFL, PTE and AP, with a personalised strategy.</p></div></div></div><div class="faq bg-white border border-black/5 rounded-2xl" data-anim="up"><button class="w-full flex justify-between items-center gap-4 text-left p-5 sm:p-6 font-bold text-deep" aria-expanded="false">Which countries and universities do you serve?<span class="plus text-2xl text-brand transition-transform shrink-0">+</span></button><div class="faq-body"><div><p class="px-5 sm:px-6 pb-6">US, UK, Canada, Europe, Australia, New Zealand, Singapore, India and more.</p></div></div></div><div class="faq bg-white border border-black/5 rounded-2xl" data-anim="up"><button class="w-full flex justify-between items-center gap-4 text-left p-5 sm:p-6 font-bold text-deep" aria-expanded="false">Do you help with scholarships and loans?<span class="plus text-2xl text-brand transition-transform shrink-0">+</span></button><div class="faq-body"><div><p class="px-5 sm:px-6 pb-6">Yes. We provide scholarship program guidance and education loan facilitation.</p></div></div></div><div class="faq bg-white border border-black/5 rounded-2xl" data-anim="up"><button class="w-full flex justify-between items-center gap-4 text-left p-5 sm:p-6 font-bold text-deep" aria-expanded="false">What does application editing include?<span class="plus text-2xl text-brand transition-transform shrink-0">+</span></button><div class="faq-body"><div><p class="px-5 sm:px-6 pb-6">Essay theme development, personalisation and editing, along with SOP and LOR templates.</p></div></div></div><div class="faq bg-white border border-black/5 rounded-2xl" data-anim="up"><button class="w-full flex justify-between items-center gap-4 text-left p-5 sm:p-6 font-bold text-deep" aria-expanded="false">Will I get interview support?<span class="plus text-2xl text-brand transition-transform shrink-0">+</span></button><div class="faq-body"><div><p class="px-5 sm:px-6 pb-6">Yes. Mock interviews with trained interviewers cover content, poise and communication.</p></div></div></div><div class="faq bg-white border border-black/5 rounded-2xl" data-anim="up"><button class="w-full flex justify-between items-center gap-4 text-left p-5 sm:p-6 font-bold text-deep" aria-expanded="false">When should I start?<span class="plus text-2xl text-brand transition-transform shrink-0">+</span></button><div class="faq-body"><div><p class="px-5 sm:px-6 pb-6">Ideally 12 to 18 months before your program starts. Shorter timelines can work with a fast-track plan.</p></div></div></div></div>
-  </div>
-</section>
+
 
 <!-- ============ BOTTOM FORM ============ -->
 <section id="book" class="bg-card sec">
   <div class="wrap grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
-    <div>
+    <div class="hidden lg:block">
       <h2 class="h2 tbar" data-anim="up">Don't wait until Grade 12 to start your university journey</h2>
       <p class="mt-6 leading-relaxed" data-anim="up" style="--d:.1s">Contact us today to schedule a free initial consultation with an Ethos advisor and discuss your university options. In this consultation, you will receive:</p>
       <ol class="mt-9 space-y-7" data-stagger>
@@ -335,7 +349,6 @@ tailwind.config={theme:{extend:{
         <li class="flex gap-5" data-anim="left"><span class="font-head font-semibold text-brand text-4xl leading-none w-12 shrink-0">03</span><p class="pt-1">A personalised roadmap to help you strengthen your application.</p></li>
         <li class="flex gap-5" data-anim="left"><span class="font-head font-semibold text-brand text-4xl leading-none w-12 shrink-0">04</span><p class="pt-1">Answers to your questions from an expert advisor.</p></li>
       </ol>
-      <div class="zoomimg relative rounded-2xl mt-10 h-52 sm:h-64" data-anim="wipe"><img referrerpolicy="no-referrer" loading="lazy" src="https://www.ethoseducation.world/wp-content/uploads/2025/09/Ethos-Collage-1.webp" alt="Ethos students and mentors" class="absolute inset-0 h-full w-full object-cover"></div>
       <div class="mt-5 rounded-2xl bg-white p-5 flex items-center gap-4" data-anim="up">
         <span class="h-12 w-12 shrink-0 rounded-full bg-brand grid place-items-center text-[#2B1A02]"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
         <div><p class="text-sm">Prefer to talk now? The support centre is available 24/7.</p><a href="tel:+" class="font-head font-semibold text-xl text-deep hover:text-brandd"></a></div>
@@ -380,6 +393,21 @@ tailwind.config={theme:{extend:{
     </div>
   </div>
 </section>
+
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="sec !pt-6 lg:!pt-20">
+  <div class="wrap grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+    <div class="lg:col-span-5 lg:sticky lg:top-28">
+      <h2 class="h2 tbar" data-anim="up">Frequently asked questions</h2>
+      <p class="mt-5" data-anim="up" style="--d:.1s">Still unsure? Our advisors will answer everything in your free consultation.</p>
+    </div>
+    <div class="lg:col-span-7 space-y-3" data-stagger><div class="faq bg-white border border-black/5 rounded-2xl" data-anim="up"><button class="w-full flex justify-between items-center gap-4 text-left p-5 sm:p-6 font-bold text-deep" aria-expanded="false">Which tests do you support?<span class="plus text-2xl text-brand transition-transform shrink-0">+</span></button><div class="faq-body"><div><p class="px-5 sm:px-6 pb-6">SAT, ACT, GRE, GMAT, IELTS, TOEFL, PTE and AP, with a personalised strategy.</p></div></div></div><div class="faq bg-white border border-black/5 rounded-2xl" data-anim="up"><button class="w-full flex justify-between items-center gap-4 text-left p-5 sm:p-6 font-bold text-deep" aria-expanded="false">Which countries and universities do you serve?<span class="plus text-2xl text-brand transition-transform shrink-0">+</span></button><div class="faq-body"><div><p class="px-5 sm:px-6 pb-6">US, UK, Canada, Europe, Australia, New Zealand, Singapore, India and more.</p></div></div></div><div class="faq bg-white border border-black/5 rounded-2xl" data-anim="up"><button class="w-full flex justify-between items-center gap-4 text-left p-5 sm:p-6 font-bold text-deep" aria-expanded="false">Do you help with scholarships and loans?<span class="plus text-2xl text-brand transition-transform shrink-0">+</span></button><div class="faq-body"><div><p class="px-5 sm:px-6 pb-6">Yes. We provide scholarship program guidance and education loan facilitation.</p></div></div></div><div class="faq bg-white border border-black/5 rounded-2xl" data-anim="up"><button class="w-full flex justify-between items-center gap-4 text-left p-5 sm:p-6 font-bold text-deep" aria-expanded="false">What does application editing include?<span class="plus text-2xl text-brand transition-transform shrink-0">+</span></button><div class="faq-body"><div><p class="px-5 sm:px-6 pb-6">Essay theme development, personalisation and editing, along with SOP and LOR templates.</p></div></div></div><div class="faq bg-white border border-black/5 rounded-2xl" data-anim="up"><button class="w-full flex justify-between items-center gap-4 text-left p-5 sm:p-6 font-bold text-deep" aria-expanded="false">Will I get interview support?<span class="plus text-2xl text-brand transition-transform shrink-0">+</span></button><div class="faq-body"><div><p class="px-5 sm:px-6 pb-6">Yes. Mock interviews with trained interviewers cover content, poise and communication.</p></div></div></div><div class="faq bg-white border border-black/5 rounded-2xl" data-anim="up"><button class="w-full flex justify-between items-center gap-4 text-left p-5 sm:p-6 font-bold text-deep" aria-expanded="false">When should I start?<span class="plus text-2xl text-brand transition-transform shrink-0">+</span></button><div class="faq-body"><div><p class="px-5 sm:px-6 pb-6">Ideally 12 to 18 months before your program starts. Shorter timelines can work with a fast-track plan.</p></div></div></div></div>
+  </div>
+</section>
+
+
+
 
 <!-- ============ FINAL CTA + FOOTER ============ -->
 <section class="relative overflow-hidden bg-deep text-white text-center py-20 lg:py-28 px-5">
