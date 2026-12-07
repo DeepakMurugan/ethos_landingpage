@@ -29,6 +29,7 @@ tailwind.config={theme:{extend:{
   .wrap{max-width:80rem;margin-inline:auto;padding-inline:1.25rem}
   @media(min-width:640px){.wrap{padding-inline:2rem}}
   .sec{padding-block:4.5rem;scroll-margin-top:5.5rem}
+  @media(max-width:639px){.sec{padding-block:3rem}}
   @media(min-width:1024px){.sec{padding-block:7rem}}
   .h2{font-family:Fraunces,Georgia,serif;font-weight:600;color:#4A2D04;line-height:1.08;letter-spacing:-.02em;font-size:clamp(2rem,4.6vw,3.4rem)}
   .h3{font-family:Fraunces,Georgia,serif;font-weight:600;color:#4A2D04;letter-spacing:-.01em}
@@ -62,6 +63,7 @@ tailwind.config={theme:{extend:{
   .marquee:hover .animate-marquee{animation-play-state:paused}
   .no-sb{scrollbar-width:none}.no-sb::-webkit-scrollbar{display:none}
   #hdr.scrolled{box-shadow:0 6px 24px -12px rgba(0,0,0,.25)}
+  @media(max-width:639px){#heroVisual{display:none}}
   :focus-visible{outline:3px solid #4A2D04;outline-offset:2px}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-anim]{opacity:1!important;transform:none!important}[data-anim=wipe]::after{display:none}.mq{overflow-x:auto!important}.tbar::after{width:72px}}
 </style>
@@ -100,7 +102,7 @@ tailwind.config={theme:{extend:{
           <a href="#success" class="mlink py-3 border-t border-black/5">Success stories</a>
           <a href="#faq" class="mlink py-3 border-t border-black/5">FAQs</a>
           <div class="grid grid-cols-2 gap-3 pt-4 border-t border-black/5">
-            <a href="tel:+919099096647" class="text-center border-2 border-deep rounded-full py-2.5">Call us</a>
+            <!-- <a href="tel:+919099096647" class="text-center border-2 border-deep rounded-full py-2.5">Call us</a> -->
             <a href="#book" class="mlink btn !py-2.5">Get started</a>
           </div>
         </nav>
@@ -127,17 +129,17 @@ tailwind.config={theme:{extend:{
         <li class="flex items-start gap-3"><span class="mt-0.5 h-6 w-6 shrink-0 rounded-full bg-brand text-[#2B1A02] grid place-items-center text-xs font-extrabold">✓</span><span class="text-sm font-semibold">UG, PG, MBA and PhD</span></li>
       </ul>
     </div>
-    <div class="order-first lg:order-none lg:col-span-5 relative animate-rise px-3 sm:px-0" style="animation-delay:.1s">
+    <div id="heroVisual" class="order-first lg:order-none lg:col-span-5 relative animate-rise px-3 sm:px-0" style="animation-delay:.1s">
       <div class="absolute -inset-3 bg-brand/25 rounded-[2rem] rotate-2"></div>
       <div id="heroImg" class="relative rounded-[1.5rem] overflow-hidden shadow-2xl aspect-[4/3] sm:aspect-[5/6] max-h-[640px] w-full">
         <img referrerpolicy="no-referrer" src="https://www.ethoseducation.world/wp-content/uploads/2025/09/Scholarship-Program-1-683x1024.webp" alt="Ethos Education scholarship and admissions guidance" class="h-full w-full object-cover object-top" fetchpriority="high">
       </div>
-      <div class="absolute -left-3 sm:-left-8 bottom-10 bg-white rounded-2xl shadow-xl px-4 py-3 animate-floaty">
+      <!-- <div class="absolute -left-3 sm:-left-8 bottom-10 bg-white rounded-2xl shadow-xl px-4 py-3 animate-floaty">
         <p class="font-head font-semibold text-3xl text-brand leading-none">5:1</p><p class="text-xs font-semibold mt-1">expert model per student</p>
       </div>
       <div class="absolute -right-2 sm:-right-6 top-10 bg-deep text-white rounded-2xl shadow-xl px-4 py-3 animate-floaty" style="animation-delay:-3s">
         <p class="font-head font-semibold text-3xl text-brand leading-none">1000+</p><p class="text-xs font-semibold mt-1">families trust Ethos</p>
-      </div>
+      </div> -->
     </div>
   </div>
 </section>
@@ -153,7 +155,7 @@ tailwind.config={theme:{extend:{
 
 <!-- ============ MORE THAN PERFECT GRADES ============ -->
 <section class="sec">
-  <div class="wrap grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+  <div class="wrap grid lg:grid-cols-2 gap-8 lg:gap-20 items-center">
     <div>
       <h2 class="h2 tbar" data-anim="up">The Ivy League needs more than perfect grades</h2>
       <p class="mt-8 text-xl font-semibold text-[#1B1B1F] leading-snug" data-anim="up" style="--d:.1s">Top grades aren't enough. Admissions teams look for leadership, impact and a strong application strategy.</p>
@@ -168,7 +170,7 @@ tailwind.config={theme:{extend:{
       </ul>
       <a href="#book" class="btn mt-9" data-anim="up">Check where you stand</a>
     </div>
-    <div class="zoomimg rounded-2xl shadow-xl lg:order-last" data-anim="wipe"><img referrerpolicy="no-referrer" loading="lazy" src="https://www.ethoseducation.world/wp-content/uploads/2025/09/WhatsApp-Image-2025-09-23-at-13.12.39_8ef3dc78-1.webp" alt="Ethos mentors guiding students toward the Ivy League" class="w-full h-72 sm:h-96 lg:h-[32rem] object-cover"></div>
+    <div class="zoomimg rounded-2xl shadow-xl order-first lg:order-last" data-anim="wipe"><img referrerpolicy="no-referrer" loading="lazy" src="https://www.ethoseducation.world/wp-content/uploads/2025/09/WhatsApp-Image-2025-09-23-at-13.12.39_8ef3dc78-1.webp" alt="Ethos mentors guiding students toward the Ivy League" class="w-full h-72 sm:h-96 lg:h-[32rem] object-cover"></div>
   </div>
 </section>
 
@@ -419,7 +421,7 @@ tailwind.config={theme:{extend:{
   <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.500 5.500 5.500l1.200-1.300-1.800-1-.9.800c-1-.4-1.800-1.200-2.200-2.200l.8-.9-1-1.800z" fill="currentColor" stroke="none"/></svg>
 </a> -->
 <div class="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white border-t border-black/10 p-3 flex gap-3">
-  <a href="tel:+919099096647" class="flex-1 text-center border-2 border-deep text-deep font-bold py-2.5 rounded-full">Call</a>
+  <!-- <a href="tel:+919099096647" class="flex-1 text-center border-2 border-deep text-deep font-bold py-2.5 rounded-full">Call</a> -->
   <a href="#book" class="btn flex-[2] !py-2.5">Book free consult</a>
 </div>
 <div class="h-16 lg:hidden bg-white"></div>
