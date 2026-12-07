@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank you | Ethos Education</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{fontFamily:{sans:['Manrope','system-ui','sans-serif'],head:['Fraunces','Georgia','serif']},colors:{ink:'#5A3705',royal:'#5A3705',gold:'#DD8E18',goldd:'#BF780C',mist:'#FAF8F5'},
+keyframes:{rise:{'0%':{opacity:0,transform:'translateY(20px)'},'100%':{opacity:1,transform:'none'}}},animation:{rise:'rise .7s cubic-bezier(.2,.7,.2,1) both'}}}}
+</script>
+<style>
+  .draw{stroke-dasharray:50;stroke-dashoffset:50;animation:draw .7s .5s ease forwards}
+  .circ{stroke-dasharray:176;stroke-dashoffset:176;animation:draw .8s ease forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}.draw,.circ{stroke-dashoffset:0}}
+</style>
+
+<!-- CONVERSION TRACKING: paste your tags here. Fires once per visit to this page. -->
+<!-- Google Ads: gtag('event','conversion',{send_to:'AW-XXXXXXXXX/XXXXXXXX'}); -->
+<!-- Meta Pixel: fbq('track','Lead'); -->
+</head>
+<body class="font-sans text-slate-700 antialiased bg-mist min-h-screen flex flex-col">
+<header class="bg-white border-b border-slate-100">
+  <div class="max-w-5xl mx-auto px-4 h-16 flex items-center">
+    <a href="index.html"><img src="assets/ethos-logo.png" alt="Ethos Education" class="h-12 w-auto"></a>
+  </div>
+</header>
+
+<main class="flex-1 max-w-3xl w-full mx-auto px-4 py-12 sm:py-16 text-center">
+  <svg class="mx-auto h-24 w-24 animate-rise" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+    <circle class="circ" cx="32" cy="32" r="28" stroke="#DD8E18" stroke-width="4"/>
+    <path class="draw" d="M20 33l8 8 16-17" stroke="#5A3705" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <h1 id="title" class="animate-rise mt-6 font-head text-3xl sm:text-5xl font-semibold tracking-tight text-ink" style="animation-delay:.15s">Thank you. Your consultation request is in.</h1>
+  <p class="animate-rise mt-4 text-lg" style="animation-delay:.25s">An Ethos advisor will call you within 24 hours to schedule your free profile review.</p>
+
+  <div class="animate-rise mt-10 bg-white rounded-3xl p-6 sm:p-8 text-left shadow-sm" style="animation-delay:.35s">
+    <h2 class="text-xl font-head font-semibold text-ink">What happens next</h2>
+    <ol class="mt-5 space-y-5">
+      <li class="flex gap-4"><span class="h-8 w-8 shrink-0 grid place-items-center rounded-full bg-gold text-[#2B1A02] font-bold">1</span><div><p class="font-bold text-ink">We call you</p><p class="text-sm">Keep your phone handy. We'll call from +91 909 909 6647.</p></div></li>
+      <li class="flex gap-4"><span class="h-8 w-8 shrink-0 grid place-items-center rounded-full bg-gold text-[#2B1A02] font-bold">2</span><div><p class="font-bold text-ink">Profile review</p><p class="text-sm">Share your grades, activities and target countries so we can assess where you stand.</p></div></li>
+      <li class="flex gap-4"><span class="h-8 w-8 shrink-0 grid place-items-center rounded-full bg-gold text-[#2B1A02] font-bold">3</span><div><p class="font-bold text-ink">Your roadmap</p><p class="text-sm">Get a personalised plan covering universities, tests, scholarships and timelines.</p></div></li>
+    </ol>
+  </div>
+
+  <div class="animate-rise mt-8 flex flex-col sm:flex-row gap-3 justify-center" style="animation-delay:.45s">
+    <a href="https://wa.me/919099096647?text=Hi%20Ethos%2C%20I%20just%20booked%20a%20free%20consultation." class="bg-gold hover:bg-goldd text-[#2B1A02] font-extrabold px-7 py-3.5 rounded-full transition">Message us on WhatsApp</a>
+    <a href="tel:+919099096647" class="border-2 border-ink text-ink font-bold px-7 py-3 rounded-full hover:bg-ink hover:text-white transition">Call +91 909 909 6647</a>
+  </div>
+  <a href="https://www.ethoseducation.world/success-stories/" class="inline-block mt-8 text-royal font-semibold hover:underline">Read student success stories</a>
+</main>
+
+<footer class="text-center text-xs text-slate-400 py-6">© Ethos Education</footer>
+
+<script>
+try{
+  const l=JSON.parse(sessionStorage.getItem('ethos_lead')||'null');
+  if(l&&l.name){document.getElementById('title').textContent='Thank you, '+l.name.replace(/[<>]/g,'')+'. Your consultation request is in.';}
+}catch(e){}
+</script>
+</body>
+</html>
